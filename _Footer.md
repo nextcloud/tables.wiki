@@ -1,1 +1,1 @@
-<a href=""><img src="https://dl.datenangebot.de/nc%20tables/wiki/coffee.png" width="100" /></a>
+<a href="https://github.com/datenangebot/tables/wiki/Contribute"><img src="https://dl.datenangebot.de/nc%20tables/wiki/coffee.png" width="100" /></a>
