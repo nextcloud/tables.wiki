@@ -1,4 +1,3 @@
-# Donations
 Give me something back and buy me a coffee or else and make a donation.
 I would be really happy.
 
