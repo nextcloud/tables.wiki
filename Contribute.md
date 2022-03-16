@@ -18,4 +18,4 @@ I would be really happy.
 ### Paypal
 This is not prefered because of fees.
 
-<a href="https://www.paypal.com/donate/?hosted_button_id=3NBB57F2WUFTN"><img src="https://dl.datenangebot.de/nc%20tables/wiki/paypal.png" width="180" /></a>
+<a href="https://www.paypal.com/donate/?hosted_button_id=3NBB57F2WUFTN"><img src="https://dl.datenangebot.de/nc%20tables/wiki/paypal.png" width="150" /></a>
