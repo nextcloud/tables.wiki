@@ -8,7 +8,7 @@ You can test this app and report bugs. That will make the app more robust and us
 ## Translation
 This app should be used everywhere within the nextcloud environment. Therefore it is neccessary to translate the strings that are used. You can take part and translate via [transiflex](https://www.transifex.com/nextcloud/signin/?next=/nextcloud/).
 
-# Donation
+## Donation
 Give me something back and buy me a coffee or else and make a donation.
 I would be really happy.
 
