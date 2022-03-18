@@ -1,3 +1,7 @@
+# Requirements
+### Database
+Your database have to support native json datatype.
+
 # Tested environment
 The app is developed and tested with the following components.
 
