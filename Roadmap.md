@@ -1,4 +1,3 @@
-# Roadmap
 Here are some thoughts about new features. I can not make sure when they will be available. This is to give you an overview about the plans.
 
 * Import data from clipboard
