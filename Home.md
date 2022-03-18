@@ -26,7 +26,7 @@ This is a private project. I do my very best to keep this app secure for a profe
 ### Vulnerability
 If you found a vulnerability, please send me a mail to flost-dev@mailbox.org about it.
 
-# License
+## License
 This app goes under the GNU Affero General Public License v3.0.
 
 Please make sure to match the license within your project.
