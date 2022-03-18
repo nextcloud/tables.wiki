@@ -8,13 +8,13 @@ With this app you are able to create your own tables with individual columns. Yo
 - Create and manage columns
 - Create and manage rows (lines in your table)
 - Export data as csv, to clipboard or print
-... (Roadmap)
+- ... ([Roadmap](https://github.com/datenangebot/tables/wiki/Roadmap))
 
-### Availible column types
+### Available column types
 * Textline or long text
 * Link
 * Number
-* Progressbar
+* Progress bar
 * Stars rating
 * Yes / No tick
 * Date and/or time
