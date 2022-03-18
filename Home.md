@@ -1,8 +1,16 @@
 Here you can find documentations about the
 # Nextcloud app &raquo;tables&laquo;.
 
-With this app you are able to create your own tables with individual columns. You can start with a template or from scratch and add your wanted columns. You can choose from the following column types:
+With this app you are able to create your own tables with individual columns. You can start with a template or from scratch and add your wanted columns.
 
+## Features
+- Create and edit tables, from scratch or template
+- Create and manage columns
+- Create and manage rows (lines in your table)
+- Export data as csv, to clipboard or print
+... (Roadmap)
+
+### Availible column types
 * Textline or long text
 * Link
 * Number
@@ -10,9 +18,6 @@ With this app you are able to create your own tables with individual columns. Yo
 * Stars rating
 * Yes / No tick
 * Date and/or time
-* more to come (Discussion about that)
+* ... ([linked discussion](https://github.com/datenangebot/tables/discussions/20))
 
-This wiki information are structured in three main parts:
-1. User documentations - how to uuse this app
-2. Administration documentation - how to configure this app
-3. Developer documentation - what to now if you want to contribute
+# How to Start
