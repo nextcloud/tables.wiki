@@ -1,5 +1,5 @@
 Here you can find documentations about the
-# Nextcloud app tables
+# Nextcloud app &raquo;tables&laquo;.
 
 This information are structured in three main parts:
 1. User documentations - how to uuse this app
