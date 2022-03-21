@@ -16,5 +16,11 @@ If you found a bug, please open an issue at GitHub or send a mail to flost-dev@m
 ## Translation
 This app should be used everywhere within the nextcloud environment. Therefore it is neccessary to translate the strings that are used. You can take part and translate via [transiflex](https://www.transifex.com/nextcloud/signin/?next=/nextcloud/).
 
+## Suggest features and discuss these
+You are always welcome to suggest new features. Please open a [issue](https://github.com/datenangebot/tables/issues) at github and describe the feature
+. Make clear whats the use case for it. If possible add some mockups. That makes it much easier to understand your thoughts.
+
+For some bigger upcoming features we use the [discussion board](https://github.com/datenangebot/tables/discussions) here at github. Feel free to contribute.
+
 ## Donation
 Give me something back and buy me a coffee or else and [make a donation](https://github.com/datenangebot/tables/wiki/Donations).
