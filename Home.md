@@ -33,4 +33,4 @@ Please make sure to match the license within your project.
 
 ### Third party
 * [tabulator framework](http://tabulator.info/docs/4.8/license) -> MIT license.
-* [vue simple mde](https://github.com/sparksuite/simplemde-markdown-editor) -> MIT license
+* [tiptap markdown editor](https://tiptap.dev/) -> MIT license
