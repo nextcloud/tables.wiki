@@ -2,6 +2,10 @@ I'm a private developer and making this app is my hobby.
 If you like the app and think it is useful, please be so kind and support me.
 You can do the following:
 
+## Leave a comment
+You are always welcome to leave a comment at the app store. That will help to bring the app in focus and pushes the popularity.
+[Direct link to the app store](https://apps.nextcloud.com/apps/tables)
+
 ## Find bugs
 If you found a bug, please open an issue at GitHub or send a mail to flost-dev@mailbox.org in german or english. Please specify the following information at minimum:
 
