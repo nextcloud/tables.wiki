@@ -1,5 +1,5 @@
 Here you can find documentations about the
-# Nextcloud app &raquo;tables&laquo;.
+# Nextcloud app &raquo;tables&laquo;
 
 With this app you are able to create your own tables with individual columns. You can start with a template or from scratch and add your wanted columns.
 
@@ -8,6 +8,8 @@ With this app you are able to create your own tables with individual columns. Yo
 - Create and manage columns
 - Create and manage rows (lines in your table)
 - Export data as csv, to clipboard or print
+- Import data from clipboard
+- Share tables with users and groups, control permissions for each sharing
 - ... ([Roadmap](https://github.com/datenangebot/tables/wiki/Roadmap))
 
 ### Available column types
