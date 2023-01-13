@@ -23,10 +23,10 @@ With this app you are able to create your own tables with individual columns. Yo
 * ... ([linked discussion](https://github.com/datenangebot/tables/discussions/20))
 
 ## Security
-This is a private project. I do my very best to keep this app secure for a professional usage. If you have any hints about securing this app, you are very welcome.
+If you have any hints about securing this app, you are very welcome.
 
 ### Vulnerability
-If you found a vulnerability, please send me a mail to flost-dev@mailbox.org about it.
+If you found a vulnerability, please send me a mail to florian@nextcloud.com about it.
 
 ## License
 This app goes under the GNU Affero General Public License v3.0.
@@ -34,5 +34,5 @@ This app goes under the GNU Affero General Public License v3.0.
 Please make sure to match the license within your project.
 
 ### Third party
-* [tabulator framework](http://tabulator.info/docs/4.8/license) -> MIT license.
+* [tabulator framework](http://tabulator.info/docs/4.8/license) -> MIT license. *< Will be dissolved*
 * [tiptap markdown editor](https://tiptap.dev/) -> MIT license
