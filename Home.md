@@ -10,7 +10,7 @@ With this app you are able to create your own tables with individual columns. Yo
 - Export data as csv, to clipboard or print
 - Import data from clipboard
 - Share tables with users and groups, control permissions for each sharing
-- ... ([Roadmap](https://github.com/datenangebot/tables/wiki/Roadmap))
+- ... ([Roadmap](https://github.com/orgs/nextcloud/projects/74/views/1))
 
 ### Available column types
 * Textline or long text
