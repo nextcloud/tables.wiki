@@ -59,3 +59,23 @@ Returns an json array of table-objects.
 ]
 ```
 
+## Data
+**GET /table/<tableId>** Get a list of rows. The first row contains the column titles.
+
+*Example: `http://nextcloud.local/index.php/apps/tables/api/1/table/5`.*
+
+#### Available since: v1
+
+#### Request parameters
+none
+
+### Response
+##### Sucess
+Returns an json array of table-rows. The first row contains the emoji + column title.
+
+```javascript
+[
+TODO
+]
+```
+
