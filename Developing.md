@@ -4,30 +4,97 @@ Here's some stuff good to know as an developer for this app.
 
 ## VUE - Folders and their usage
 
-### pages
-This is the top level for output. It will glue all the necessary things together.
-Used content in here are typically sections.
+### src
 
-### sections
-Sections are small page. But a page can hold multiple sections.
-Sections can be repeated, but only a few times otherwise it would be a partial.
-Sections handles their business itself. Emitted triggers are possible.
+#### shared
+*Some components could be useful over the whole project. They don't have any dependencies.*
 
-### partials
-Very small content, that will be used very often.
-Partials emit actions, but will never run business outside the partial itself.
+   **components**
+    *This components could also be in the NcVue library.*
 
-### modals
-Modals feature some actions that can (maybe) triggered from everywhere. That's why we collect these one right here on the top level.
-Modals can run business itself, if the needed triggers can be fired out of this module!
-So if a change can be updated by the store or the super component by emitting an event, it's fine.
+    ncTable
+    - NcTable 
+    - partials
+        - TableHeader
+        - TableRow
+        - TableCell* {Html, Progress, Stars, ...} [RENDER TABLE CELL]
 
-### components
-Here you can find standalone components to use. Think of it as it would be integrated as a npm packet dependency.
-These components will not depend on other parts of this app.
-Components emit actions, but will never run business outside itself.
+    ncBox | NcCard
+    - NcBox
 
-Components can have individual sections and partials.
 
-### mixins
-The mixins can be used everywhere, they provide logical parts related to their description.
+    **mixins**
+    *Generic mixins, could be injected where needed.*
+    - Formatting
+    - TablePermissions?
+
+    **modals**
+    *Generic modals, will be loaded everywhere.*
+    - DialogConfirmation
+
+    **API**
+    *API library to inject where needed.*
+    - Share
+    - Table
+    - ...
+
+#### modules
+*These are business scopes that handle their business. Communication via eventBus.*
+
+    **navigation**
+    - Navigation
+    - sections
+        - TableList
+        - Filter
+        - Modals
+    - partials
+        - NavigationTableItem
+
+    **main**
+    - TableContent
+    - sections
+        - OptionsBar
+        - TableViewMode -> use NcTable
+        - BoxViewMode -> use NcBox
+        - BlogViewMode
+        - Modals [newRow -> FORM FOR TABLE CELL]
+    - partials
+        - BlogItem
+
+    **sidebar**
+    - Sidebar
+    - sections
+        - Sharing
+
+    **charts**
+    .. maybe one day
+
+
+#### pages
+*Pages are the layout for the main content part.*
+- DefaultContentView
+- Startpage
+
+
+
+#### Store
+- store {activeTableId, ...}
+  - tables
+  - rows
+  - viewConfig
+
+Manage:
+- tables list
+- active table ID
+- rows for active table (view)
+- view config
+
+
+#### EventBus
+
+Events:
+- addedNewShare
+
+
+#### General consideration
+* Every store has its own loading state.
