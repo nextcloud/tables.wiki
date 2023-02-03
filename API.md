@@ -1,4 +1,6 @@
-**!!!The API is still in development.!!!**
+
+***
+> The API is not yet released, will be shipped with version 0.3.0.
 
 ***
 
@@ -19,7 +21,7 @@ The URL to access the API interface can be found at `tld/index.php/apps/tables/a
 none
 
 ### Response
-##### Sucess
+##### Success
 Returns an json array of table-objects.
 
 ```javascript
@@ -60,22 +62,51 @@ Returns an json array of table-objects.
 ```
 
 ## Data
-**GET /table/<tableId>** Get a list of rows. The first row contains the column titles.
+**GET /table/<tableId>[/limit/<limit>[/offset/<offset>]]** Get a list of rows. The first row contains the column titles. There is a default row limit by 1000 rows. If you need more (or want to limit less), you can set a limit on your own. Additionally set an offset if needed, would be good for lazy loading etc.
 
-*Example: `http://nextcloud.local/index.php/apps/tables/api/1/table/5`.*
+*Examples:*
+- `http://nextcloud.local/index.php/apps/tables/api/1/table/34`.
+- `http://nextcloud.local/index.php/apps/tables/api/1/table/34/limit/20`.
+- `http://nextcloud.local/index.php/apps/tables/api/1/table/34/limit/20/offset/40`.
+
 
 #### Available since: v1
 
 #### Request parameters
-none
+**tableId** has to be integer
+**limit** has to be integer
+**offset** has to be integer
 
 ### Response
-##### Sucess
+##### Success
 Returns an json array of table-rows. The first row contains the emoji + column title.
 
 ```javascript
 [
-TODO
+    [
+        "Task",
+        "Description",
+        "Target",
+        "Progress",
+        "Comments",
+        "Test column"
+    ],
+    [
+        "wert",
+        "<p>wert</p>",
+        "<p>wert</p>",
+        55,
+        "<p>wert</p>",
+        "hier"
+    ],
+    [
+        "Neu",
+        "<p>Super</p>",
+        "foo bar",
+        8,
+        "<p>Comments!</p>",
+        ""
+    ]
 ]
 ```
 
