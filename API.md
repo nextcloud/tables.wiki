@@ -15,7 +15,7 @@ The URL to access the API interface can be found at `tld/index.php/apps/tables/a
 
 *Example: `http://nextcloud.local/index.php/apps/tables/api/1/tables`.*
 
-#### Available since: v1
+Available since: API v1
 
 #### Request parameters
 none
@@ -69,13 +69,12 @@ Returns an json array of table-objects.
 - `http://nextcloud.local/index.php/apps/tables/api/1/table/34?limit=20`.
 - `http://nextcloud.local/index.php/apps/tables/api/1/table/34?limit=20&offset=40`.
 
-
-#### Available since: v1
+Available since: API v1
 
 #### Request parameters
-**tableId** has to be integer
-**limit** has to be integer
-**offset** has to be integer
+* **tableId** has to be integer
+* **limit** has to be integer
+* **offset** has to be integer
 
 ### Response
 ##### Success
