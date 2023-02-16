@@ -62,7 +62,7 @@ Returns an json array of table-objects.
 ```
 
 ## Data
-**GET /table/<tableId>[?limit=<limit>[&offset=<offset>]]** Get a list of rows. The first row contains the column titles. There is a default row limit by 1000 rows. If you need more (or want to limit less), you can set a limit on your own. Additionally set an offset if needed, would be good for lazy loading etc.
+**GET /table/\<tableId\>[?limit=\<limit\>[&offset=\<offset\>]]** Get a list of rows. The first row contains the column titles. There is a default row limit by 1000 rows. If you need more (or want to limit less), you can set a limit on your own. Additionally set an offset if needed, would be good for lazy loading etc.
 
 *Examples:*
 - `http://nextcloud.local/index.php/apps/tables/api/1/table/34`.
