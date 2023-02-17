@@ -1,20 +1,9 @@
-## Requirements
-### Database
+# Requirements
+## Database
 Your database have to support native json datatype.
 
-## Tested environment
-The app is developed and tested with the following components.
+# OCC
+## List tables
+Return a list of tables as _json_. You can set a _userId_ to filter for that user. Additionally set `--no-shares`, if you just want to get the tables that are owned by that user.
 
-### Server OS
-- Debian 10 ✓
-- Debian 11 ✓
-
-### PHP
-- 7.4 ✓
-
-### DB
-- MariaDB 10.3 ✓
-- MariaDB 10.5 ✓
-
-## Known bugs
-none for now
+`occ tables:list [-c|--count] [--no-shares] [<user-id>]`
