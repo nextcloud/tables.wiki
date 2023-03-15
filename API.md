@@ -1,10 +1,4 @@
 
-***
-> The API is not yet released, will be shipped with version 0.3.0.
-
-***
-
-
 The REST API provides access for mostly authenticated users to their data inside the Nextcloud tables app.
 # Prerequisites
 The URL to access the API interface can be found at `tld/index.php/apps/tables/api/<api-version>/<whatever>`.
