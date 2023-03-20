@@ -9,12 +9,12 @@ The URL to access the API interface can be found at `tld/index.php/apps/tables/a
 
 *Example: `http://nextcloud.local/index.php/apps/tables/api/1/tables`.*
 
-Available since: API v1
+Available since: API 1 shipped with v0.3
 
 #### Request parameters
 none
 
-### Response
+#### Response
 ##### Success
 Returns an json array of table-objects.
 
@@ -55,6 +55,22 @@ Returns an json array of table-objects.
 ]
 ```
 
+**POST /table** Create a new table
+
+*Example: `http://nextcloud.local/index.php/apps/tables/api/1/table`.*
+
+Available since: API 1 shipped with v0.4
+
+#### Request parameters
+- **title** The title for the new table.
+- **emoji** The emoji for the new table, is optional.
+- **template** Template name if table definition should come from a template, is optional.
+
+#### Response
+##### Success
+Returns an json object of the new table.
+
+
 ## Data
 **GET /table/\<tableId\>[?limit=\<limit\>[&offset=\<offset\>]]** Get a list of rows. The first row contains the column titles. There is a default row limit by 1000 rows. If you need more (or want to limit less), you can set a limit on your own. Additionally set an offset if needed, would be good for lazy loading etc.
 
@@ -63,7 +79,7 @@ Returns an json array of table-objects.
 - `http://nextcloud.local/index.php/apps/tables/api/1/table/34?limit=20`.
 - `http://nextcloud.local/index.php/apps/tables/api/1/table/34?limit=20&offset=40`.
 
-Available since: API v1
+Available since: API 1 shipped with v0.3
 
 #### Request parameters
 * **tableId** has to be integer
