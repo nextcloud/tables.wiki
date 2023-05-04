@@ -33,6 +33,15 @@ Following column-types are known:
 You can fetch all served column-types from the capabilities (since v0.5.0):
 `curl http://admin:admin@nextcloud.local/ocs/v1.php/cloud/capabilities\?format\=json -H 'OCS-APIRequest: true' | jq .ocs.data.capabilities.tables.column_types`
 
+## Formats
+
+### Date & time
+The tables app uses a default internal format to store data. This look like the following (related to the php DateTime class):
+* Date `Y-m-d` _example '2023-12-24'_
+* Time `H:i` _example '09:00'_
+* Datetime `Y-m-d H:i` _example '2023-12-24 12:00'_
+
+You should use this format. For imports and we also support iso date string.
 
 # Frontend
 
