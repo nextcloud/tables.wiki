@@ -41,7 +41,7 @@ The tables app uses a default internal format to store data. This look like the 
 * Time `H:i` _example '09:00'_
 * Datetime `Y-m-d H:i` _example '2023-12-24 12:00'_
 
-You should use this format. For imports and we also support iso date string.
+You should use this format. For imports and we also support iso date string _(example 2019-09-07T15:50:00+01:00)_.
 
 # Frontend
 
