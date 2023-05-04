@@ -1,5 +1,39 @@
 Here's some stuff good to know as an developer for this app.
 
+# General
+
+## Column types
+The tables can define their own structure by adding columns. Columns always have a column type and there are two layer of column types:
+First we have the main `type` this indicates a kind of technical category. There might be individual fields for this type that are explicit stored in the db. Second we have a `subtype`, that always belongs to a main type. This can make use of the individual fields from the main type, but don't have own properties (except for inline props stored in the main type props). This way we can have components that handle all subtypes for a main type, if possible. Or we need individual components for each subtype, depending on the use case.
+
+Example would be the main type `text`, which has several subtypes as `line`, `link` or `rich`.
+
+Mostly we use the combined type joined with a dash (-), so we get:
+* `text-long`
+* `text-link`
+* ...
+
+It is not necessary to have a subtype, for example for numbers `number`. The combined column type is also `number` in that case.
+
+Following column-types are known:
+* `text-line`
+* `text-long` depricated since v0.5.0
+* `text-rich` new since v0.5.0
+* `text-link`
+* `number`
+* `number-stars`
+* `number-progress`
+* `selection`
+* `selection-multi`
+* `selection-check`
+* `datetime`
+* `datetime-date`
+* `datetime-time`
+
+You can fetch all served column-types from the capabilities (since v0.5.0):
+`curl http://admin:admin@nextcloud.local/ocs/v1.php/cloud/capabilities\?format\=json -H 'OCS-APIRequest: true' | jq .ocs.data.capabilities.tables.column_types`
+
+
 # Frontend
 
 ## VUE - Folders and their usage
