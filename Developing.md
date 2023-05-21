@@ -2,6 +2,16 @@ Here's some stuff good to know as an developer for this app.
 
 # General
 
+## Setup
+
+### GitHub Codespaces / VS Code devcontainer
+*This was added with version 0.5.1.*
+
+- Open code spaces or the repository in VS Code to start the dev container
+- The container will automatically install all dependencies and build the app
+- Nextcloud will be installed from the master development branch and be available on a port exposed by the container
+
+
 ## Column types
 The tables can define their own structure by adding columns. Columns always have a column type and there are two layer of column types:
 First we have the main `type` this indicates a kind of technical category. There might be individual fields for this type that are explicit stored in the db. Second we have a `subtype`, that always belongs to a main type. This can make use of the individual fields from the main type, but don't have own properties (except for inline props stored in the main type props). This way we can have components that handle all subtypes for a main type, if possible. Or we need individual components for each subtype, depending on the use case.
