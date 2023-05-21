@@ -7,19 +7,21 @@ With this app you are able to create your own tables with individual columns. Yo
 - Create and edit tables, from scratch or template
 - Create and manage columns
 - Create and manage rows (lines in your table)
-- Export data as csv, to clipboard or print
-- Import data from clipboard
+- Search, filter and sort tables
+- Export data as csv
+- Import data from common table formats
 - Share tables with users and groups, control permissions for each sharing
 - ... ([Roadmap](https://github.com/orgs/nextcloud/projects/74/views/1))
 
 ### Available column types
-* Textline or long text
+* Textline or rich text
 * Link
 * Number
 * Progress bar
 * Stars rating
 * Yes / No tick
 * Date and/or time
+* Multi selection and single selection
 * ... ([linked discussion](https://github.com/datenangebot/tables/discussions/20))
 
 ## Security
@@ -34,5 +36,5 @@ This app goes under the GNU Affero General Public License v3.0.
 Please make sure to match the license within your project.
 
 ### Third party
-* [tabulator framework](http://tabulator.info/docs/4.8/license) -> MIT license. *< Will be dissolved*
+* [phpspreadsheet](https://github.com/PHPOffice/PhpSpreadsheet) -> MIT license
 * [tiptap markdown editor](https://tiptap.dev/) -> MIT license
