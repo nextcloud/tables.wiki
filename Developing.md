@@ -27,8 +27,8 @@ It is not necessary to have a subtype, for example for numbers `number`. The com
 
 Following column-types are known:
 * `text-line`
-* `text-long` depricated since v0.5.0
-* `text-rich` new since v0.5.0
+* `text-long` depricated since v0.5.0 and NC >= 26
+* `text-rich` new since v0.5.0 and NC26
 * `text-link`
 * `number`
 * `number-stars`
