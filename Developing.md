@@ -1,5 +1,25 @@
 # General
 
+<!-- TOC -->
+* [General](#general)
+  * [Setup](#setup)
+    * [GitHub Codespaces / VS Code devcontainer](#github-codespaces--vs-code-devcontainer)
+  * [Column types](#column-types)
+    * [How to create or adjust a (new) column type](#how-to-create-or-adjust-a-new-column-type)
+      * [Frontend](#frontend)
+  * [Formats](#formats)
+    * [Date & time](#date--time)
+* [Frontend](#frontend-1)
+  * [VUE - Folders and their usage](#vue---folders-and-their-usage)
+    * [src](#src)
+      * [shared](#shared)
+      * [modules](#modules)
+      * [pages](#pages)
+      * [Store](#store)
+      * [EventBus](#eventbus)
+      * [General consideration](#general-consideration)
+<!-- TOC -->
+
 ## Setup
 
 ### GitHub Codespaces / VS Code devcontainer
