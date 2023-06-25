@@ -1,5 +1,3 @@
-Here's some stuff good to know as an developer for this app.
-
 # General
 
 ## Setup
@@ -80,8 +78,6 @@ The tables app uses a default internal format to store data. This look like the 
 * Datetime `Y-m-d H:i` _example '2023-12-24 12:00'_
 
 You should use this format. For imports and we also support iso date string _(example 2019-09-07T15:50:00+01:00)_.
-
-# Frontend
 
 ## VUE - Folders and their usage
 
@@ -179,3 +175,119 @@ Events:
 
 #### General consideration
 * Every store has its own loading state.
+
+## Magic values
+There are some points where you can use (insert) magic-values. 
+
+Magic values are variables which can be selected by the users and which get live rendered during a request.
+They are called *magic* because they will replace the values related to the context of a request. This could be the username, user ID, local time, timezone etc.
+
+For example the "magic value" could be `me`, that means the program will replace this with your individual `userId`. 
+This gives you the ability to create views that are filtered by the users who open this view (means depending on who is logged in).
+
+Following magic values are known:
+
+| Name               | id                           | Replacement          |
+|--------------------|------------------------------|----------------------|
+| Me (user ID)       | me                           | User ID              |
+| Me (name)          | my-name                      | Display name         |
+| checked            | checked                      | ✅                    |
+| unchecked          | unchecked                    | ❌                    |
+| stars-1            | stars-1                      | ★☆☆☆☆                |
+| ...                | ...                          |                      |
+| stars-5            | stars-5                      | ★★★★★                |
+| Today              | datetime-date-today          | Today's date         |
+| Start of the year  | datetime-date-start-of-year  |                      |
+| Start of the month | datetime-date-start-of-month |                      |
+| Start of the week  | datetime-date-start-of-week  |                      |
+| Now                | datetime-time-now            | Actual time          |
+| Now                | datetime-now                 | Actual date and time |
+
+
+
+## Views
+Starting with the version 0.6 the tables app knows views. 
+Here are some good-to-know-facts about views:
+
+1. Each Table can have multiple views. Views always belong to one table.
+2. Views control permissions. If you share it, you share it with the configuration by a view. So only the selected columns will be accessible and so on.
+3. If you want to create or edit views you have to be the owner or a manager of the table.
+4. A link to a single row always needs an underlying view or the default view is used. This is needed because the view will configure which columns in what order are shown and how they are formatted etc.
+
+### Filter
+Views can filter columns by an operator for different values. 
+[Magic values](#magic-values) can be used. 
+They will be filtered in the frontend you just offer useful magic values.
+
+A single filter is defined by a json object like this:
+```json
+{
+  "columnId": 1,
+  "operator": "contains",
+  "value": "Christmas"
+}
+```
+
+#### Operators
+
+The following operators are allowed
+
+| Operator                 | Good for         | Hints                       |
+|--------------------------|------------------|-----------------------------|
+| contains                 | All              | Takes every value as string |
+| begins-with              | String/Text      |                             |
+| ends-with                | String/Text      |                             |
+| is-equal                 | All              |                             |
+| is-greater-than          | Number/Date/Time |                             |
+| is-greater-than-or-equal | Number/Date/Time |                             |
+| is-lower-than            | Number/Date/Time |                             |
+| is-lower-than-or-equal   | Number/Date/Time |                             |
+| is-empty                 | All              |                             |
+
+#### Combination of filters
+
+Views can have more than one filter, and they can be combined within groups. 
+To simplify the UX for the user we use the following logic to handle grouping:
+* Every view can have unlimited groups.
+* Groups are combined with an OR operator.
+* Every group can have unlimited filters.
+* Filters inside a group are combined with an AND operator.
+
+The complete filter definition for a view contains a outer array that holds all groups. 
+And an inner array for each group that holds all the filter definitions.
+
+#### Example
+
+We want to show all my tasks that are urgent or overdue.
+Let's assume the due date can be found in the column with id 5 and 
+the urgent flag is stored in column with id 6. 
+Column id 2 holds the userId who is in charge of that task.
+
+```json
+[
+  [
+    {
+      "columnId": 6,
+      "operator": "is-equal",
+      "value": "[checked]"
+    },
+    {
+      "columnId": 2,
+      "operator": "is-equal",
+      "value": "[me]"
+    }
+  ],
+  [
+    {
+      "columnId": 5,
+      "operator": "is-lower-than",
+      "value": "[datetime-date-today]"
+    },
+    {
+      "columnId": 2,
+      "operator": "is-equal",
+      "value": "[me]"
+    }
+  ]
+]
+```
