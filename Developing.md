@@ -41,6 +41,24 @@ Following column-types are known:
 You can fetch all served column-types from the capabilities (since v0.5.0):
 `curl http://admin:admin@nextcloud.local/ocs/v1.php/cloud/capabilities\?format\=json -H 'OCS-APIRequest: true' | jq .ocs.data.capabilities.tables.column_types`
 
+### Specifics about the text-link column type
+The text-link column holds a simple url since the first version of the tables app. Beginning with version 0.6 it is possible to insert a json object that should look like the following:
+
+```json
+{
+  "thumbnailUrl": "http://nextcloud.local/index.php/core/preview?fileId=7&x=32&y=32",
+  "title": "photo-1503991721143-75f95ebf1e55.jpeg",
+  "subline": "Files",
+  "resourceUrl": "http://nextcloud.local/index.php/f/7",
+  "icon": "/index.php/apps/theming/img/core/filetypes/image.svg?v=21421e36",
+  "providerId": "files"
+}
+```
+
+* If there is no thumbnailUrl or it can't be reached, the icon will be displayed.
+* If there is no icon, a default link icon will be displayed.
+* The subline should hold a name for the source like the source app name. (Contacts, Mail, Files, ...)
+
 ### How to create or adjust a (new) column type
 #### Frontend
 To create a new column type the following steps have to be done
