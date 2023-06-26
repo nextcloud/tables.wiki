@@ -55,18 +55,18 @@ To create a new column type the following steps have to be done
     1. In `src/shared/components/ncTable/partials/columnTypePartials/forms/` create and implement a new .vue file to fill the relevant informtion for your column type
     2. In `src/shared/components/ncTable/partials/columnTypePartials/tableDisplay/` create and implement a .vue file to show the current information about your column type when editing the columns
     * Compare to forms of other column types for help
-3. Edit `src/modules/main/modals/CreateColumns.vue` to be able to open your form
+4. Edit `src/modules/main/modals/CreateColumns.vue` to be able to open your form
     1. Import your form and add it to `components`
     2. In `src/modules/main/partials/ColumnTypeSelection.vue` add your column type to the `typeOptions` and adjust the template
     3. Add a div in `src/modules/main/modals/` that shows your form when your column type is selected
-4. Edit `src/modules/main/modals/EditColumns.vue` to be able to edit the column of your column type
+5. Edit `src/modules/main/modals/EditColumns.vue` to be able to edit the column of your column type
     1. Import and add your tableDisplay component and the form component to be displayed conditionally. 
-5. In `src/modules/main/partials/ColumnFormComponent.vue` import and add your form to the components
-6. In `tables/src/shared/components/ncTable/mixins/columnParser.js` import your column class and add your case in the switch
-7. In `src/shared/components/ncTable/mixins/filter.js` add your ColumnType to all filters that should be compatible with it
-8. In `src/shared/components/ncTable/partials/` create a `TableCell<YourColumnType>.vue` file to adjust how the table cell content is displayed in the table
+6. In `src/modules/main/partials/ColumnFormComponent.vue` import and add your form to the components
+7. In `tables/src/shared/components/ncTable/mixins/columnParser.js` import your column class and add your case in the switch
+8. In `src/shared/components/ncTable/mixins/filter.js` add your ColumnType to all filters that should be compatible with it
+9. In `src/shared/components/ncTable/partials/` create a `TableCell<YourColumnType>.vue` file to adjust how the table cell content is displayed in the table
     * Compare to files of other column types for help
-9. Import the newly created `TableCell<YourColumnType>.vue` to `src/shared/components/ncTable/partials/TableRow.vue` and add your case to the switch
+10. Import the newly created `TableCell<YourColumnType>.vue` to `src/shared/components/ncTable/partials/TableRow.vue` and add your case to the switch
 
 
 ## Formats
@@ -77,7 +77,7 @@ The tables app uses a default internal format to store data. This look like the 
 * Time `H:i` _example '09:00'_
 * Datetime `Y-m-d H:i` _example '2023-12-24 12:00'_
 
-You should use this format. For imports and we also support iso date string _(example 2019-09-07T15:50:00+01:00)_.
+You should use this format. We also support iso date string _(example 2019-09-07T15:50:00+01:00)_ for importing data.
 
 ## VUE - Folders and their usage
 
