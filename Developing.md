@@ -42,7 +42,19 @@ You can fetch all served column-types from the capabilities (since v0.5.0):
 `curl http://admin:admin@nextcloud.local/ocs/v1.php/cloud/capabilities\?format\=json -H 'OCS-APIRequest: true' | jq .ocs.data.capabilities.tables.column_types`
 
 ### Specifics about the text-link column type
-The text-link column holds a simple url since the first version of the tables app. Beginning with version 0.6 it is possible to insert a json object that should look like the following:
+The text-link column holds a simple url since the first version of the tables app. 
+Beginning with version 0.6 it is possible to insert all known resources that implement a search-provider.
+The tables app reuses these [as described](https://docs.nextcloud.com/server/latest/developer_manual/digging_deeper/search.html).
+
+If you want to make use of the new resources, you have to define which search provider are allowed. 
+These can be fetched via the search API. Write them into the `textAllowedPattern` comma seperated.
+
+Example:
+```
+url,mail,calendar,search-deck-card-board
+```
+
+To insert a value for a row, please use an encoded json-object that should look like the following:
 
 ```json
 {
@@ -55,9 +67,10 @@ The text-link column holds a simple url since the first version of the tables ap
 }
 ```
 
-* If there is no thumbnailUrl or it can't be reached, the icon will be displayed.
-* If there is no icon, a default link icon will be displayed.
+* If there is no thumbnailUrl or the destination of it can't be reached, the icon will be displayed.
+* If there is no icon, a default link-icon will be displayed.
 * The subline should hold a name for the source like the source app name. (Contacts, Mail, Files, ...)
+
 
 ### How to create or adjust a (new) column type
 #### Frontend
