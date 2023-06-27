@@ -11,19 +11,9 @@
 
 
 ## Column types
-The tables can define their own structure by adding columns. A column is a class with the superclass AbstractColumn. This superclass unifies common attributes such as tableID, title, etc. There are further AbstractColumn types that group multiple column types with similar content. They currently are:  
-* `AbstractNumberColumn`
-* `AbstractDatetimeColumn`
-* `AbstractTextColumn`
-* `AbstractSelectionColumn`
+Tables can define their own structure by incorporating columns. A **column type** determines information about what kind of information is intended to store in it. Depending on this column type different attributes enrich the column such as max and min values for number columns or the selection options for a selection column.
 
-Finally, the single column classes extend directly the AbstractColumn (currently none) or one abstract subclass of it. They implement the logic that differs between the single column types like `sort`, `isSearchStringFound`, `isFilterFound` and more. Also the column type, which is stored as an attribute, is set in them. It is formatted as snake_case with dashes:
-E.g.
-* `number` for NumberColumn
-* `text-long` for TextLongColumn
-* ...
-
-Following column-types are known:
+Following column types are known:
 * `TextLine`
 * `TextLong` deprecated since v0.5.0 and NC >= 26
 * `TextRich` new since v0.5.0 and NC26
@@ -37,6 +27,31 @@ Following column-types are known:
 * `Datetime`
 * `DatetimeDate`
 * `DatetimeTime`
+
+### Backend Details
+Every column has a set attribute with the name `type` that indicates a kind of technical category. There might be individual fields for this type that are explicit stored in the db. Second we have a `subtype`, that always belongs to a main type. This can make use of the individual fields from the main type, but don't have own properties (except for inline props stored in the main type props). This way we can have components that handle all subtypes for a main type, if possible. Or we need individual components for each subtype, depending on the use case.
+
+Example would be the main type `text`, which has several subtypes as `line`, `link` or `rich`.
+
+Especially in the front end we use the combined type joined with a dash (-), so we get:
+* `text-long`
+* `text-link`
+* ...
+
+It is not necessary to have a subtype, for example for numbers `number`. The combined column type is also `number` in that case.
+
+### Frontend Details
+A column is a class with the superclass AbstractColumn. This superclass unifies common attributes such as tableID, title, etc. There are further AbstractColumn types that group multiple column types with similar content. They currently are:  
+* `AbstractNumberColumn`
+* `AbstractDatetimeColumn`
+* `AbstractTextColumn`
+* `AbstractSelectionColumn`
+
+Finally, the single column classes extend directly the AbstractColumn (currently none) or one abstract subclass of it. They implement the logic that differs between the single column types like `sort`, `isSearchStringFound`, `isFilterFound` and more. Also the column type, which is stored as an attribute, is set in them. It is formatted as snake_case with dashes:
+E.g.
+* `number` for NumberColumn
+* `text-long` for TextLongColumn
+* ...
 
 You can fetch all served column-types from the capabilities (since v0.5.0):
 `curl http://admin:admin@nextcloud.local/ocs/v1.php/cloud/capabilities\?format\=json -H 'OCS-APIRequest: true' | jq .ocs.data.capabilities.tables.column_types`
