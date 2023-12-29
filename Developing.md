@@ -337,3 +337,42 @@ Column id 2 holds the userId who is in charge of that task.
   ]
 ]
 ```
+
+### Testing
+These instructions assume you're running Nextcloud locally using [nextcloud-docker-dev](https://github.com/juliushaertl/nextcloud-docker-dev). Ensure your Docker nextcloud container running and the `Tables` app is enabled. 
+
+* From the `nextcloud-docker-dev` directory, open a bash shell in the container:
+    ```
+    docker compose exec nextcloud bash
+    ```
+* Change into the `tables` directory. This might be `apps-extra/tables` or `apps/tables` instead, depending on where you installed it. 
+    ```
+    cd apps-shared/tables
+    ```
+* Install required dependencies
+    ```
+    composer install
+    ```
+* To run unit tests:
+    ```
+    sudo -u www-data make test-unit
+    ```
+* To run integration tests:
+    ```
+    sudo -u www-data make test-behat
+    ```
+#### End-to-end tests
+E2e testing is done with Cypress. To run these tests, do the following in the `tables` directory. 
+* Install Cypress and other dependencies
+   ```
+    npm ci
+    ```
+* To run all e2e tests:
+    ```
+    npx cypress run
+    ```
+* To run a specific tests:
+    ```
+    npx cypress run --spec 'link/to/test.cy.js'
+    ```
+
