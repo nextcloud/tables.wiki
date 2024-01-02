@@ -371,6 +371,11 @@ E2e testing is done with Cypress. To run these tests, do the following in the `t
     ```
     npx cypress run
     ```
+    OR
+    ```
+    make test-cypress
+    ```
+
 * To run a specific tests:
     ```
     npx cypress run --spec 'link/to/test.cy.js'
