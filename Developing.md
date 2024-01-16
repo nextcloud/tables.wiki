@@ -148,7 +148,8 @@ To insert a value for a row, please use an encoded json-object that should look 
 
 
 ### Frontend folder structure
-![NC-Tables-FE-Architecture.png](..%2F..%2F..%2FDownloads%2FNC-Tables-FE-Architecture.png)
+![NC-Tables-FE-Architecture](https://github.com/nextcloud/tables/assets/55329475/26bc5fd9-b05e-4af5-aa51-9dfddd06f61b)
+
 
 **Subset #1**
 
