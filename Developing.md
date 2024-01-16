@@ -218,6 +218,11 @@ Otherwise, this data could be hold by a section.
 
 Metadata like the actual view mode, active table ID or loading states goes in here as well.
 
+**views**
+
+This `views` folder is unrelated to the 'views' in tables. 
+This contains components that are used by integration parts such as the smart picker, widget rendering etc.
+They can also make use of the `subset #1`.
 
 ## Magic values
 There are some points where you can use (insert) magic-values. 
@@ -247,8 +252,6 @@ Following magic values are known:
 | Now                | datetime-now                 | Actual date and time |
 
 
-
-
 ## Views and filtering
 
 ### Filter
@@ -271,16 +274,6 @@ The following operators exists and are allowed for specific column types:
 | is-lower-than            | Number/Date/Time |                             |
 | is-lower-than-or-equal   | Number/Date/Time |                             |
 | is-empty                 | All              |                             |
-
-
-
-
-
-
-
-
-
-
 
 
 ## Views filtering in detail
