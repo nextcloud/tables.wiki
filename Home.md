@@ -28,7 +28,7 @@ With this app you are able to create your own tables with individual columns. Yo
 If you have any hints about securing this app, you are very welcome.
 
 ### Vulnerability
-If you found a vulnerability, please send me a mail to florian@nextcloud.com about it.
+Report any potential security bug to us via [our HackerOne page](https://hackerone.com/nextcloud) following our [security policy](https://nextcloud.com/security/) instead of filing an issue in our bug tracker.
 
 ## License
 This app goes under the GNU Affero General Public License v3.0.
