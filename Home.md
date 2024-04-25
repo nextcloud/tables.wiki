@@ -24,6 +24,10 @@ With this app you are able to create your own tables with individual columns. Yo
 * Multi selection and single selection
 * ... ([linked discussion](https://github.com/datenangebot/tables/discussions/20))
 
+## Reservation
+
+At this point Nextcloud Tables is not optimized to deal with thousands of rows. Loading times, memory demand and browser snappiness may not meet your expectations. This is work in progress (cf. [overview issue](https://github.com/nextcloud/tables/issues/279).
+
 ## Security
 If you have any hints about securing this app, you are very welcome.
 
