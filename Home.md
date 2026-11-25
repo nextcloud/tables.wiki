@@ -11,6 +11,7 @@ With this app you are able to create your own tables with individual columns. Yo
 - Export data as csv
 - Import data from common table formats
 - Share tables with users and groups, control permissions for each sharing
+- Get notified about changes to rows and columns, and when you are assigned ([Notifications](Notifications))
 - ... ([Roadmap](https://github.com/orgs/nextcloud/projects/74/views/1))
 
 ### Available column types

@@ -150,6 +150,8 @@ Views of the same table did not multiply this in our test (the views were not sh
 - Share write-heavy tables with **small groups** rather than large groups or teams.
 - **Import first, share afterwards.** An import of 10,000 rows into a table shared with 500 users would write about 5 million activity entries (calculated, not measured).
 
+Notifications take the same per-row path, but only reach users who switched them on for that table or view. Those users get one notification per imported row (code reading, not measured). See [Notifications](Notifications#imports).
+
 Discussion: [#3361](https://github.com/nextcloud/tables/issues/3361). Related: [#2871](https://github.com/nextcloud/tables/issues/2871).
 
 ## Import
