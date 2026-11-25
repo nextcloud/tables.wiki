@@ -1,6 +1,6 @@
 # Known limitations
 
-**Applies to:** Tables **2.5.0** on Nextcloud **35**. Measured on MariaDB 12.3 only (see [How we measured](#how-we-measured)). Other versions and databases may behave differently.
+**Applies to:** Tables **2.5.0** on Nextcloud **35**. Measured on MariaDB 12.3. The batch size problem was also measured on MariaDB 10.11, MySQL, PostgreSQL and SQLite (see [How we measured](#how-we-measured)). Other versions may behave differently.
 
 ## TL;DR
 
@@ -26,7 +26,7 @@ Approximate maximum rows you can open, by number of columns:
 | Symptom | Likely cause | Section |
 |---|---|---|
 | A table takes many seconds to open, or shows "Could not load rows" | Too many cells, all loaded at once | [Opening large tables](#opening-large-tables) |
-| A table got slower although it did not grow | Other tables on the instance grew (MariaDB) | [Slow loading on MariaDB](#slow-loading-on-mariadb) |
+| A table got slower although it did not grow | Other tables on the instance grew (MariaDB 10.11) | [Slow loading on MariaDB](#slow-loading-on-mariadb) |
 | Search in the table lags | Search runs in the browser over all rows | [Search, filter, sort and export in the browser](#search-filter-sort-and-export-in-the-browser) |
 | Deleting a row takes a second or more | Missing database index | [Deleting rows](#deleting-rows) |
 | Editing a row in a shared table is slow, the activity list explodes | Work per user with access | [Shared tables and activity](#shared-tables-and-activity) |
@@ -58,13 +58,13 @@ Discussion: [#3358](https://github.com/nextcloud/tables/issues/3358). Related: [
 
 ## Slow loading on MariaDB
 
-**What happens.** On MariaDB, loading time grows much faster than the table: 1k rows 0.08 s, 10k rows 1.2 s, 25k rows 5.9 s, 50k rows 44 s (50k with `memory_limit = 1G`).
+**What happens.** On MariaDB, loading time grows much faster than the table: 1k rows 0.08 s, 10k rows 1.2 s, 25k rows 5.9 s, 50k rows 44 s (MariaDB 12.3, 50k with `memory_limit = 1G`). MariaDB 10.11 is slower still: 25k rows took 9.9 s.
 
-**When.** It gets worse with the **total number of cells of all tables on the instance**, not only the table you open. Our test instance held about 4.6 million cells.
+**When.** It gets worse with the size of the table you open. On MariaDB 10.11 it also gets worse with the **total number of rows of all tables on the instance**. Our test instance held about 4.6 million cells.
 
 **Who is affected.** Tables and views with at least 1,000 matching rows. Smaller tables and paginated API requests are not affected.
 
-**Why.** Tables fetches the cells of the rows in batches of 1,000 row IDs. From 1,000 IDs on, MariaDB switches to a different query strategy (setting `in_predicate_conversion_threshold`, default 1000). For these queries that strategy reads every cell of every table instead of using the index.
+**Why.** Tables fetches the cells of the rows in batches of 1,000 row IDs. From 1,000 IDs on, MariaDB switches to a different query strategy (setting `in_predicate_conversion_threshold`, default 1000). For these queries that strategy reads far more than needed for every batch: MariaDB 12.3 reads every cell of the opened table's columns, MariaDB 10.11 reads the rows of all tables on the instance.
 
 **What admins can do today:** stop MariaDB from rewriting these queries. Pick the narrowest option that fits your setup:
 
@@ -75,31 +75,43 @@ Discussion: [#3358](https://github.com/nextcloud/tables/issues/3358). Related: [
    ],
    ```
    On PHP 8.4 and newer the constant is `\Pdo\Mysql::ATTR_INIT_COMMAND`. If you already have an init command there, combine both into one. Other databases on the same MariaDB server are not affected. We did not test this variant end to end.
-2. **MariaDB server shared with other applications:** set `in_predicate_conversion_threshold = 1001`. Nextcloud sends at most 1,000 values per `IN (...)` list, so for Nextcloud this works like `0`. Other applications only see a change for lists of exactly 1,000 values.
+2. **MariaDB server shared with other applications:** set `in_predicate_conversion_threshold = 1001`. Nextcloud sends at most 1,000 values per `IN (...)` list, so for Nextcloud this works like `0`. Lists of 1,001 values or more are still rewritten (measured). Other applications only see a change for lists of exactly 1,000 values.
 3. **MariaDB server used only by Nextcloud:** set `in_predicate_conversion_threshold = 0`. This switches the rewrite off completely.
 
-In our tests:
+In our tests (median of 3 runs; "batches of 999" is a patched Tables with default MariaDB settings):
 
-| Request | Default (1000) | Set to 0 |
-|---|---:|---:|
-| 25k rows × 10 columns | 5.9 s | **1.8 s** |
-| Filtered view on 100k rows | 11.1 s | **1.1 s** |
+| MariaDB | Request | Default (1000) | Set to 0 | Batches of 999 |
+|---|---|---:|---:|---:|
+| 10.11 | 25k rows × 10 columns | 9.9 s | **1.9 s** | **2.0 s** |
+| 10.11 | Filtered view on 100k rows | 10.2 s | **1.1 s** | **1.1 s** |
+| 12.3 | 25k rows × 10 columns | 5.8 s | **1.8 s** | **1.8 s** |
+| 12.3 | Filtered view on 100k rows | 10.5 s | **0.9 s** | **1.0 s** |
 
-In a separate synthetic test (2 million cells, same query shape) one batch of 1,000 rows took 0.24 s with the default and 0.01 s with either `0` or `1001`.
+At the SQL level, one batch took 196 ms with 1,000 row IDs and 58 ms with 999 on MariaDB 12.3, and 390 ms vs. 57 ms on MariaDB 10.11.
 
 Memory use does not change, so this does not move the out-of-memory limit.
 
 Be aware:
 
 - **Options 2 and 3 are server-wide.** They affect every database and application on that MariaDB server.
-- **Downside of `0`:** the rewrite makes very long `IN (...)` lists faster. In our synthetic test, a lookup of 50,000 IDs took 0.25 s instead of 0.06 s with the rewrite switched off. Applications that send such long lists get slower. Nextcloud itself does not send lists longer than 1,000 values.
+- **Downside of `0`:** the rewrite makes very long `IN (...)` lists faster. In a synthetic test (2 million rows), a lookup of 50,000 IDs took 0.25 s instead of 0.06 s with the rewrite switched off. Applications that send such long lists get slower. Nextcloud itself does not send lists longer than 1,000 values.
 - **Nextcloud core** also queries in batches of 1,000 and is rewritten by default too. Plain lookups were equally fast with and without the rewrite in our tests. We did not check every query of Nextcloud core and its apps.
 - **Known MariaDB bugs** in the rewrite (for example [MDEV-27937](https://jira.mariadb.org/browse/MDEV-27937), wrong results in some 10.3–10.6 releases) are avoided when it is switched off. Switching it off does not add known bug risk.
 - `SET GLOBAL in_predicate_conversion_threshold = 0;` (needs the `SUPER` or `SYSTEM_VARIABLES_ADMIN` privilege) applies only to new connections and is lost on restart. To keep it, add the setting to the `[mysqld]` or `[mariadb]` section of your MariaDB configuration. MariaDB older than 10.3.18 / 10.4.8 ignores it in the configuration file ([MDEV-16871](https://jira.mariadb.org/browse/MDEV-16871)).
 - **Test it** on a staging system or watch your slow query log after the change.
-- It exists only on MariaDB. MySQL and PostgreSQL do not have this setting. We did not measure them.
+- It exists only on MariaDB. MySQL and PostgreSQL do not have this setting.
 
-**Affected versions.** Tables 2.2.1 and newer: since then rows are fetched in batches of exactly 1,000. A batch size of 999 in Tables would avoid the problem without any server setting; see the discussion issue.
+**Other databases are not affected.** MySQL, PostgreSQL and SQLite use the same query plan for 999 and 1,000 row IDs. Loading times with batches of 1,000 and 999 were the same within noise:
+
+| Database | 25k rows × 10 columns, batches of 1,000 | Batches of 999 |
+|---|---:|---:|
+| MySQL 8.4 | 1.80 s | 1.82 s |
+| MySQL 9.7 | 1.82 s | 1.87 s |
+| PostgreSQL 14 | 1.37 s | 1.40 s |
+| PostgreSQL 18 | 1.18 s | 1.15 s |
+| SQLite | 1.04 s | 1.04 s |
+
+**Affected versions.** Tables 2.2.1 and newer: since then rows are fetched in batches of exactly 1,000. A batch size of 999 in Tables avoids the problem without any server setting, and showed no downside on any of the databases above; see the discussion issue.
 
 Discussion: [#3359](https://github.com/nextcloud/tables/issues/3359).
 
@@ -205,7 +217,7 @@ Known side effect: on installations created with Tables 0.8.0 or newer, the same
 
 ## How we measured
 
-- **Versions:** Tables 2.5.0 (release tarball), Nextcloud 35.0.3 (community-maintained Docker Hub image `nextcloud:35-apache`, not Nextcloud AIO), **PHP 8.5.13** with OPcache and APCu, **MariaDB 12.3.3** (`innodb_buffer_pool_size = 1G`, otherwise defaults).
+- **Versions:** Tables 2.5.0 (release tarball), Nextcloud 35.0.3 (community-maintained Docker Hub image `nextcloud:35-apache`, not Nextcloud AIO), **PHP 8.5.13** with OPcache and APCu, **MariaDB 12.3.3** (`innodb_buffer_pool_size = 1G`, otherwise defaults). For the batch size comparison also MariaDB 10.11.19, MySQL 8.4.13 and 9.7.4, PostgreSQL 14.25 and 18.7, and SQLite 3.46.1 (bundled with PHP in the image), each with about 4.6 million cells, measured end to end and at the SQL level.
 - **Hardware:** one laptop (Intel i7-13620H, 16 threads, 32 GB RAM). Database, PHP and browser in containers on the same machine, so no network latency.
 - **PHP:** `memory_limit = 512M`, with a comparison at 1G. Browser tests used 1G.
 - **Data:** seeded directly into the database, so each table's row IDs are contiguous (in real tables they interleave, which can change query plans and timings). Tables with 1k to 200k rows and 10 or 30 columns of mixed types (text, rich text, number, selections, dates, yes/no, stars, link). Average cell size about 43 bytes. About 4.6 million cells on the instance in total.
@@ -216,7 +228,7 @@ Known side effect: on installations created with Tables 0.8.0 or newer, the same
 **Caveats:**
 
 - One machine, one session. **Treat all numbers as indicative.** Times on your hardware will differ. Memory figures should transfer better than times.
-- **Only MariaDB was measured.** MySQL, PostgreSQL and SQLite were not.
+- **Everything except the batch size comparison was measured on MariaDB 12.3 only.**
 - **Not measured:** server load of bulk delete from the UI (its behaviour in the browser was reproduced with 30 rows), sorting and cell editing in the browser, CSV export time, imports with 20+ columns or with an ID column (update import), tables with hundreds of columns, the table widget in other apps, user placeholder filters such as "me".
 - Tables with long texts need more memory per cell than our test data.
 
