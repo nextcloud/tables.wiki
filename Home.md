@@ -24,9 +24,11 @@ With this app you are able to create your own tables with individual columns. Yo
 * Multi selection and single selection
 * ... ([linked discussion](https://github.com/datenangebot/tables/discussions/20))
 
-## Reservation
+## Known limitations
 
-At this point Nextcloud Tables is not optimized to deal with thousands of rows. Loading times, memory demand and browser snappiness may not meet your expectations. This is work in progress (cf. [overview issue](https://github.com/nextcloud/tables/issues/279)).
+Opening a table loads all of its rows at once. The practical limit is the number of cells (rows × columns): with PHP `memory_limit = 512M` it is about **390,000 cells** (measured on Tables 2.5.0), for example ~38,000 rows with 10 columns. Large tables get slow well before that, and imports, deletes and widely shared tables have their own costs.
+
+Details, thresholds and what admins can do today: [Limitations](Limitations).
 
 ## Security
 If you have any hints about securing this app, you are very welcome.
